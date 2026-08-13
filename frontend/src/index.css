@@ -1,0 +1,124 @@
+@use '@carbon/react/scss/themes' as *;
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+body {
+  margin: 0;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f4f4f4;
+  color: #161616;
+}
+
+code {
+  font-family: 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+/* ── Carbon overrides for white theme ───────────────────────────────────────── */
+
+/* Header — white background, IBM-blue left border accent */
+.cds--header {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e0e0e0 !important;
+}
+
+.cds--header__name {
+  color: #161616 !important;
+}
+
+.cds--header__global .cds--btn--icon-only,
+.cds--header__global .cds--header-global-action {
+  color: #525252 !important;
+}
+
+.cds--header__global .cds--btn--icon-only:hover,
+.cds--header__global .cds--header-global-action:hover {
+  background-color: #f4f4f4 !important;
+  color: #161616 !important;
+}
+
+/* Side nav — crisp white */
+.cds--side-nav {
+  background-color: #ffffff !important;
+  border-right: 1px solid #e0e0e0 !important;
+}
+
+.cds--side-nav--fixed {
+  top: 3rem; /* below the 48px header */
+}
+
+.cds--side-nav__link {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  color: #525252 !important;
+}
+
+.cds--side-nav__link-text {
+  color: inherit !important;
+  white-space: nowrap !important;
+}
+
+/* Keep icon colour consistent and prevent it breaking to its own line */
+.cds--side-nav__icon,
+.cds--side-nav__icon svg,
+.cds--side-nav__icon > svg {
+  flex-shrink: 0 !important;
+  fill: currentColor !important;
+}
+
+.cds--side-nav__link:hover {
+  background-color: #e8e8e8 !important;
+  color: #161616 !important;
+}
+
+/* Active link: use box-shadow so no border shifts layout */
+.cds--side-nav__link--current,
+.cds--side-nav__link[aria-current='page'] {
+  background-color: #e8e8e8 !important;
+  color: #161616 !important;
+  font-weight: 600 !important;
+  box-shadow: inset 3px 0 0 #0f62fe !important;
+}
+
+/* Content area */
+.cds--content {
+  background-color: #f4f4f4 !important;
+}
+
+/* ── Stat tiles ─────────────────────────────────────────────────────────────── */
+.stat-tile {
+  position: relative;
+  overflow: hidden;
+  background-color: #ffffff !important;
+}
+
+.stat-tile::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+}
+
+.stat-tile--blue::before   { background-color: #0f62fe; }
+.stat-tile--teal::before   { background-color: #007d79; }
+.stat-tile--purple::before { background-color: #6929c4; }
+.stat-tile--green::before  { background-color: #198038; }
+
+.stat-tile__label {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #525252;
+  margin: 0 0 0.75rem 0;
+}
+
+.stat-tile__value {
+  font-size: 2.25rem;
+  font-weight: 300;
+  line-height: 1;
+  margin: 0;
+  color: #161616;
+}

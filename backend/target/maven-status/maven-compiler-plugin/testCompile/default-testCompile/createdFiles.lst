@@ -1,0 +1,5 @@
+com\aicontrolplane\AuditIntegrationTest.class
+com\aicontrolplane\AuthIntegrationTest.class
+com\aicontrolplane\PromptCrudIntegrationTest.class
+com\aicontrolplane\PublicationAndRuntimeIntegrationTest.class
+com\aicontrolplane\SchemaValidationTest.class

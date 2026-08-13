@@ -1,0 +1,292 @@
+# Enterprise Prompt Management Platform
+
+You are a senior enterprise software architect, product designer, and full-stack engineer.
+
+Design an enterprise-grade Prompt Management Platform that externalizes prompts used by AI and agentic applications.
+
+## Business Problem
+
+Today, prompts are embedded directly in application code. Any prompt change requires developers to modify source code, rebuild, redeploy, and retest applications.
+
+The goal is to centralize prompt management so that prompts can be managed independently from application deployments.
+
+AI applications should retrieve prompts dynamically at runtime via APIs.
+
+## Vision
+
+Create a platform that initially manages prompts, but can evolve into a complete AI Configuration Management Platform (AI Control Plane) responsible for centrally managing:
+
+* Prompts
+* Agent configurations
+* LLM settings
+* Tool definitions
+* Safety policies
+* Evaluation rules
+* Runtime configuration
+
+## Primary Users
+
+1. AI Engineers
+2. Prompt Engineers
+3. Business Analysts
+4. Administrators
+5. Application Developers
+
+## Example Runtime Flow
+
+1. User edits prompt in UI.
+2. Prompt moves through Draft → Review → Approved → Published workflow.
+3. An AI application calls:
+
+GET /api/v1/prompts/{promptKey}?environment=prod
+
+4. Platform returns the currently published version.
+5. Application injects variables and invokes the LLM.
+
+## Requirements
+
+### Functional Requirements
+
+### Prompt Management
+
+* Create prompts
+* Edit prompts
+* Version prompts automatically
+* Clone prompts
+* Archive prompts
+* Compare versions
+* Roll back to previous versions
+
+### Workflow
+
+Support states:
+
+Draft → In Review → Approved → Published → Archived
+
+Publishing must require approval.
+
+### Runtime API
+
+Applications must be able to:
+
+* Retrieve latest published prompt
+* Retrieve specific versions
+* Retrieve prompt metadata
+* Resolve variables
+
+### Variable Templating
+
+Example:
+
+Template:
+
+You are a customer support agent assisting {{customerName}} regarding {{issueType}}.
+
+Variables:
+
+{
+"customerName": "John",
+"issueType": "Billing"
+}
+
+Rendered output:
+
+You are a customer support agent assisting John regarding Billing.
+
+### Environments
+
+Support:
+
+* Development
+* Test
+* Production
+
+Each environment can publish different prompt versions.
+
+### Auditability
+
+Track:
+
+* Who changed what
+* Previous values
+* Timestamps
+* Approval history
+* Publication history
+
+### Security
+
+Implement:
+
+* Authentication
+* RBAC
+* Audit logs
+* API keys for consuming applications
+
+Roles:
+
+* Admin
+* Prompt Engineer
+* Reviewer
+* Consumer
+
+## Deliverables
+
+### 1. MVP Definition
+
+Identify the smallest usable product that can be demonstrated within a few days by a small team.
+
+Explicitly mark features as:
+
+* MVP
+* Future Enhancement
+
+### 2. Architecture
+
+Provide:
+
+* High-level architecture diagram
+* Backend architecture
+* Frontend architecture
+* Database architecture
+
+Use ASCII diagrams.
+
+Prefer:
+
+* Java 21
+* Spring Boot
+* Spring Security
+* PostgreSQL
+* React
+* IBM Carbon Design System
+
+### 3. Domain Model
+
+Design entities including:
+
+* Prompt
+* PromptVersion
+* Environment
+* Publication
+* User
+* Approval
+* AuditEvent
+* AgentConfig
+
+Provide relationships.
+
+### 4. REST APIs
+
+Design REST endpoints for:
+
+* CRUD prompts
+* Version management
+* Publishing
+* Approval workflow
+* Comparison
+* Runtime retrieval
+
+Include request/response JSON examples.
+
+### 5. Database Design
+
+Provide relational schema and example tables.
+
+### 6. Versioning Strategy
+
+Explain:
+
+* Immutable versions
+* Rollback
+* Publishing model
+* Promotion across environments
+
+### 7. UI Design
+
+Design a simple but polished UI consisting of:
+
+#### Dashboard
+
+Shows:
+
+* Total prompts
+* Drafts awaiting review
+* Recently published prompts
+
+#### Prompt List
+
+Columns:
+
+* Name
+* Status
+* Current Version
+* Last Modified
+* Environment
+
+#### Prompt Editor
+
+Features:
+
+* Monaco editor
+* Metadata panel
+* Variable definitions
+* Preview rendering
+
+#### Version Comparison
+
+Side-by-side diff view.
+
+#### Publish Workflow
+
+Visual workflow:
+
+Draft → Review → Approved → Published
+
+### 8. Project Structure
+
+Generate a complete Spring Boot project structure including:
+
+* Controllers
+* Services
+* Repositories
+* DTOs
+* Entities
+* Mappers
+* Security
+* Configuration
+
+Provide sample code for:
+
+* PromptController
+* PromptService
+* PromptRepository
+
+### 9. Roadmap
+
+Provide phased roadmap:
+
+#### Phase 1 — MVP
+
+Prompt CRUD + Runtime API
+
+#### Phase 2 — Governance
+
+RBAC + Approval Workflow + Audit
+
+#### Phase 3 — Observability
+
+Usage metrics + Evaluation + Analytics
+
+#### Phase 4 — AI Control Plane
+
+Agent definitions, tools, model configuration, policies
+
+## Constraints
+
+* API-first architecture
+* Enterprise-ready design
+* Avoid unnecessary complexity in MVP
+* Prefer practical implementation
+* Focus on delivering a demonstrable working solution quickly
+
+The response should be structured with clear headings, diagrams, tables, and implementation examples.
